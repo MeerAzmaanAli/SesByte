@@ -1,0 +1,29 @@
+:root {
+  /* Colors */
+  --color-cream: #EFEBD5;
+  --color-sage: #DCDDB8;
+  --color-signal-red: #B8281F;
+  --color-signal-red-hover: #9E1F17;
+  --color-maroon: #6B0F14;
+  --color-red-bright: #C0301F;
+  --color-logo-yellow: #FBDE92;
+  --color-yellow-alt: #F9DC8F;
+  --color-olive: #A9A868;
+  --color-olive-dark: #6E6C3A;
+  --color-olive-darker: #4E4D27;
+  --color-ink: #2B2A22;
+  --color-body: #403F30;
+  --color-muted: #5E5C48;
+  --color-white: #FFFFFF;
+
+  /* Typography */
+  --font-display: 'Bebas Neue', Impact, sans-serif;
+  --font-sans: 'Barlow', system-ui, -apple-system, sans-serif;
+
+  /* Slanted Geometry */
+  --slant-angle: -22deg;
+
+  /* Focus & Borders */
+  --focus-ring: 2px solid var(--color-signal-red);
+  --focus-offset: 2px;
+}

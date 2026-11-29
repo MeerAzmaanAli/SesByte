@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-11-27",
+  "apps": [
+    {
+      "id": "sesnet-tv-browser",
+      "name": "SesNet TV Browser",
+      "category": "Utilities",
+      "summary": "Ultra-lightweight Android & Google TV browser optimized for low-RAM hardware.",
+      "description": "The lightest possible TV browser that does only this: type a URL or search, open favourite sites from a home grid, remember logins, and play video smoothly on low-RAM TV hardware. Zero unnecessary background bloat.",
+      "status": "stable",
+      "platforms": ["android"],
+      "tags": ["Kotlin", "Android TV", "Google TV", "Web Browser"],
+      "icon": {
+        "glyph": "desktop",
+        "tone": "yellow"
+      },
+      "links": {
+        "download": "https://github.com/MeerAzmaanAli/SesNet-Tv-browser/releases",
+        "source": "https://github.com/MeerAzmaanAli/SesNet-Tv-browser",
+        "docs": "https://github.com/MeerAzmaanAli/SesNet-Tv-browser#readme"
+      },
+      "order": 1,
+      "featured": true
+    },
+    {
+      "id": "doomscroll",
+      "name": "Doomscroll",
+      "category": "Productivity",
+      "summary": "Mindful digital wellbeing tool designed to curb passive social media scrolling.",
+      "description": "A focused digital wellbeing utility to disrupt passive doomscrolling, track screen engagement, and reclaim hours of deep focus with gentle mindful interventions.",
+      "status": "beta",
+      "platforms": ["web", "android"],
+      "tags": ["JavaScript", "Digital Wellbeing", "Productivity", "Focus"],
+      "icon": {
+        "glyph": "analytics",
+        "tone": "red"
+      },
+      "links": {
+        "launch": "https://github.com/MeerAzmaanAli/doomscroll",
+        "source": "https://github.com/MeerAzmaanAli/doomscroll",
+        "docs": "https://github.com/MeerAzmaanAli/doomscroll#readme"
+      },
+      "order": 2,
+      "featured": true
+    },
+    {
+      "id": "toolbox-production",
+      "name": "ToolBox",
+      "category": "Tools",
+      "summary": "Versatile production utility suite for developers and digital creators.",
+      "description": "A comprehensive developer toolkit containing essential production utilities: format converters, string & regex testing, JSON inspectors, and rapid daily workflow shortcuts.",
+      "status": "stable",
+      "platforms": ["web", "windows", "linux"],
+      "tags": ["TypeScript", "Developer Tools", "Utilities", "Production"],
+      "icon": {
+        "glyph": "notes",
+        "tone": "maroon"
+      },
+      "links": {
+        "launch": "https://github.com/MeerAzmaanAli/ToolBox-production",
+        "source": "https://github.com/MeerAzmaanAli/ToolBox-production",
+        "docs": "https://github.com/MeerAzmaanAli/ToolBox-production#readme"
+      },
+      "order": 3,
+      "featured": true
+    },
+    {
+      "id": "pirates-vs-crabs",
+      "name": "Pirates vs Crabs",
+      "category": "Games",
+      "summary": "Action-packed retro arcade shooter inspired by classic Space Invaders.",
+      "description": "An arcade space shooter adaptation of Space Invaders built with Phaser and Vite. Dodge enemy projectile barrages and eliminate waves of crab invaders to score maximum points.",
+      "status": "stable",
+      "platforms": ["web"],
+      "tags": ["Phaser", "Vite", "Arcade", "JavaScript", "Retro 2D"],
+      "icon": {
+        "glyph": "gamepad",
+        "tone": "red"
+      },
+      "links": {
+        "launch": "https://github.com/MeerAzmaanAli/pirates-vs-crabs",
+        "source": "https://github.com/MeerAzmaanAli/pirates-vs-crabs",
+        "docs": "https://github.com/MeerAzmaanAli/pirates-vs-crabs#readme"
+      },
+      "order": 4,
+      "featured": true
+    }
+  ]
+}
