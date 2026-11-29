@@ -81,17 +81,27 @@ Railway offers one-click Node.js deployment with zero configuration:
 
 ---
 
-## 4. Option C: Deploy to Vercel
+## 4. Option C: Deploy to Vercel (Multi-Service Project)
 
-If you prefer Vercel, the included `vercel.json` routes `/api/*` to the serverless Express function and static requests to `client/dist`:
+SesByte is configured for **Vercel Multi-Service Deployment** (`services` in `vercel.json`):
+- `client`: Vite React SPA service (`root: "client"`) serving the web frontend.
+- `server`: Express Node.js backend service (`root: "server"`) serving `/api/*` endpoints.
 
-1. Install Vercel CLI or import repository on [vercel.com](https://vercel.com/):
-   - Import project from GitHub.
-   - If deploying from monorepo, set **Root Directory** to `sesbyte-app`.
-2. Add Environment Variables:
+### Steps to Deploy:
+1. Import the repository on [vercel.com](https://vercel.com/):
+   - If deploying from the root workspace, ensure **Root Directory** is set to `sesbyte-app`.
+2. Configure Environment Variables in the Vercel Dashboard:
    - `GITHUB_USERNAME` = `MeerAzmaanAli`
    - `GITHUB_TOKEN` = `ghp_yourActualGitHubTokenHere`
-3. Click **Deploy**.
+3. Click **Deploy**. Vercel will build both services independently and route requests via top-level rewrites:
+   - `/api/(.*)` → `server`
+   - `/(.*)` → `client`
+
+### Local Multi-Service Testing:
+You can run both services together locally using the Vercel CLI:
+```bash
+npx vercel dev
+```
 
 ---
 

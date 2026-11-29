@@ -16,8 +16,10 @@ const PORT = process.env.PORT || 5000;
 app.use(cors());
 app.use(express.json());
 
+const apiRouter = express.Router();
+
 // Health check
-app.get('/api/health', (req, res) => {
+apiRouter.get('/health', (req, res) => {
   res.json({
     ok: true,
     hasToken: Boolean(process.env.GITHUB_TOKEN),
@@ -26,7 +28,7 @@ app.get('/api/health', (req, res) => {
 });
 
 // List all discovered apps (public + private repos with sesbyte.config)
-app.get('/api/apps', async (req, res) => {
+apiRouter.get('/apps', async (req, res) => {
   const force = req.query.refresh === '1';
   const result = await discoverGitHubApps(force);
   const privateCount = result.apps.filter((a) => a.isPrivate).length;
@@ -41,7 +43,7 @@ app.get('/api/apps', async (req, res) => {
 });
 
 // Get single app + its README (works for private repos via server-side token)
-app.get('/api/apps/:id', async (req, res) => {
+apiRouter.get('/apps/:id', async (req, res) => {
   const { apps, source } = await discoverGitHubApps(false);
   const target = apps.find((a) => a.id === req.params.id.toLowerCase());
   if (!target) {
@@ -57,7 +59,7 @@ app.get('/api/apps/:id', async (req, res) => {
 });
 
 // Force cache refresh
-app.post('/api/refresh', async (req, res) => {
+apiRouter.post('/refresh', async (req, res) => {
   clearCache();
   const result = await discoverGitHubApps(true);
   res.json({
@@ -68,13 +70,13 @@ app.post('/api/refresh', async (req, res) => {
 });
 
 // Developer profile dossier
-app.get('/api/profile', async (req, res) => {
+apiRouter.get('/profile', async (req, res) => {
   const profile = await getDeveloperProfile();
   res.json(profile);
 });
 
 // News feed
-app.get('/api/news', (req, res) => {
+apiRouter.get('/news', (req, res) => {
   try {
     const newsPath = path.join(__dirname, 'data', 'news.json');
     const data = JSON.parse(fs.readFileSync(newsPath, 'utf-8'));
@@ -83,6 +85,10 @@ app.get('/api/news', (req, res) => {
     res.json({ items: [] });
   }
 });
+
+// Mount router under both '/api' and '/' to guarantee routing compatibility whether path prefix is preserved or stripped
+app.use('/api', apiRouter);
+app.use('/', apiRouter);
 
 // Serve built React client in production
 const clientDist = path.join(__dirname, '..', 'client', 'dist');
