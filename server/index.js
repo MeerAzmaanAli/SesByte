@@ -86,6 +86,92 @@ apiRouter.get('/news', (req, res) => {
   }
 });
 
+function getBaseUrl(req) {
+  if (process.env.SITE_URL) {
+    return process.env.SITE_URL.replace(/\/+$/, '');
+  }
+  const proto = (req.headers['x-forwarded-proto'] || req.protocol || 'https').split(',')[0].trim();
+  const host = (req.headers['x-forwarded-host'] || req.get('host') || 'localhost:5000').split(',')[0].trim();
+  return `${proto}://${host}`;
+}
+
+function escapeXml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+// Dynamic XML Sitemap
+apiRouter.get('/sitemap.xml', async (req, res) => {
+  const baseUrl = getBaseUrl(req);
+  let apps = [];
+  try {
+    const result = await discoverGitHubApps(false);
+    apps = result.apps || [];
+  } catch {
+    apps = [];
+  }
+
+  if (apps.length === 0) {
+    try {
+      const fallbackPath = path.join(__dirname, 'data', 'apps.json');
+      const parsed = JSON.parse(fs.readFileSync(fallbackPath, 'utf-8'));
+      apps = parsed.apps || [];
+    } catch {
+      apps = [];
+    }
+  }
+
+  const staticRoutes = [
+    { path: '/', changefreq: 'weekly', priority: '1.0' },
+    { path: '/about', changefreq: 'monthly', priority: '0.8' },
+    { path: '/contact', changefreq: 'monthly', priority: '0.8' },
+    { path: '/app', changefreq: 'weekly', priority: '0.7' }
+  ];
+
+  const urls = [
+    ...staticRoutes.map((route) => ({
+      loc: `${baseUrl}${route.path}`,
+      changefreq: route.changefreq,
+      priority: route.priority
+    })),
+    ...apps.map((entry) => ({
+      loc: `${baseUrl}/app/${encodeURIComponent(entry.id)}`,
+      lastmod: entry.updatedAt ? new Date(entry.updatedAt).toISOString().split('T')[0] : null,
+      changefreq: 'weekly',
+      priority: '0.9'
+    }))
+  ];
+
+  const xml = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...urls.map((u) => {
+      const lines = [`  <url>`, `    <loc>${escapeXml(u.loc)}</loc>`];
+      if (u.lastmod) lines.push(`    <lastmod>${escapeXml(u.lastmod)}</lastmod>`);
+      lines.push(`    <changefreq>${u.changefreq}</changefreq>`);
+      lines.push(`    <priority>${u.priority}</priority>`);
+      lines.push(`  </url>`);
+      return lines.join('\n');
+    }),
+    '</urlset>'
+  ].join('\n');
+
+  res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=3600');
+  res.send(xml);
+});
+
+// Robots.txt pointing to dynamic sitemap
+apiRouter.get('/robots.txt', (req, res) => {
+  const baseUrl = getBaseUrl(req);
+  res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+  res.send(`User-agent: *\nAllow: /\n\nSitemap: ${baseUrl}/sitemap.xml\n`);
+});
+
 // Mount router under both '/api' and '/' to guarantee routing compatibility whether path prefix is preserved or stripped
 app.use('/api', apiRouter);
 app.use('/', apiRouter);
